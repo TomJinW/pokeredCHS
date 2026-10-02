@@ -308,11 +308,9 @@ LinkCanceledText:
 
 StartNewGame:
 	ld hl, wd732
-IF DEF(_DEBUG)
-	set 1, [hl] ; Debug ROMs always start with debug mode enabled.
-ELSE
+	; Use the normal Oak speech/name entry even in debug builds.
+	; SpecialEnterMap enables the persistent debug flag after the intro.
 	res 1, [hl]
-ENDC
 	; fallthrough
 StartNewGameDebug:
 	call OakSpeech
@@ -329,7 +327,7 @@ SpecialEnterMap::
 	ld hl, wd732
 	set 0, [hl] ; count play time
 IF DEF(_DEBUG)
-	set 1, [hl] ; Also enable debug mode after loading a normal save.
+	set 1, [hl] ; Enable debug mode after the intro or after loading a normal save.
 ENDC
 	call ResetPlayerSpriteData
 	ld c, 20
