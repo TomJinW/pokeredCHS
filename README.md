@@ -1,5 +1,8 @@
 # 宝可梦 Gen 1 红/蓝&绿 汉化版
 
+## 相关项目与致谢
+
+本项目的彩色汉化移植分支 `CHS_MOD_RGB_COL` 基于 [dannye/pokered-gbc](https://github.com/dannye/pokered-gbc) 的彩色化实现，移植了地图与精灵调色板、彩色显示系统，以及第二世代风格的图像、战斗界面和经验条。感谢该项目作者及贡献者；原项目的说明与源码请参见上述链接。
 
 [pret/pokered 原始 README.md](README.O.md)
 
