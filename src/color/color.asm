@@ -932,6 +932,10 @@ SetPal_OakIntro:
 ; Name entry
 ; Deals with sprites for the pokemon naming screen
 SetPal_NameEntry:
+	; Chinese IME candidates reuse low tile IDs via DFSStaticize.
+	; Start with a text-only background instead of inheriting map colors or
+	; the battle/status screen's VRAM bank 1 attributes.
+	call SetPal_Generic
 	ld a, 2
 	ldh [rSVBK], a
 

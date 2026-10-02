@@ -38,6 +38,9 @@ jobs:
             python tests/color_smoke.py "buildRGB/poke${version}.gbc" "$RUNNER_TEMP/color-$version"
             python tests/color_dmg_smoke.py "buildRGB/poke${version}.gbc" "$RUNNER_TEMP/dmg-$version"
             python tests/color_battle_smoke.py "buildRGB/poke${version}_debug.gbc" "$RUNNER_TEMP/battle-$version"
+            python tests/color_naming_smoke.py "buildRGB/poke${version}_debug.gbc" "$RUNNER_TEMP/naming-$version"
+            python tests/color_pc_smoke.py "buildRGB/poke${version}_debug.gbc" "$RUNNER_TEMP/pc-$version"
+            python tests/color_dialog_border_smoke.py "buildRGB/poke${version}_debug.gbc" "$RUNNER_TEMP/border-$version"
           done
       - name: Check tracked source files were not regenerated
         run: git diff --exit-code

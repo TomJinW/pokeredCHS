@@ -133,6 +133,9 @@ StatusScreen:
 	ld hl, vChars2 tile $72
 	lb bc, BANK(PTile), 1
 	call CopyVideoDataDouble ; bold P (for PP)
+IF GEN_2_GRAPHICS
+	farcall MirrorHudTilesToBank1
+ENDC
 	ldh a, [hTileAnimations]
 	push af
 	xor a

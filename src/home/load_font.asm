@@ -24,12 +24,25 @@ LoadTextBoxTilePatterns::
 	ld de, vChars2 tile $60
 	ld bc, TextBoxGraphicsEnd - TextBoxGraphics
 	ld a, BANK(TextBoxGraphics)
+IF GEN_2_GRAPHICS
+	call FarCopyData2
+	jr .mirror
+ELSE
 	jp FarCopyData2 ; if LCD is off, transfer all at once
+ENDC
 .on
 	ld de, TextBoxGraphics
 	ld hl, vChars2 tile $60
 	lb bc, BANK(TextBoxGraphics), (TextBoxGraphicsEnd - TextBoxGraphics) / $10
+IF GEN_2_GRAPHICS
+	call CopyVideoData
+.mirror
+	; A text box can cover positions whose attributes still select bank 1.
+	farcall MirrorTextBoxTiles
+	ret
+ELSE
 	jp CopyVideoData ; if LCD is on, transfer during V-blank
+ENDC
 
 LoadHpBarAndStatusTilePatterns::
 IF GEN_2_GRAPHICS

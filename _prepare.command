@@ -48,6 +48,9 @@ python3 tools/_importText.py xlsx/core.xlsx 5 RGB $option
 python3 tools/_importDexEntry.py xlsx/dexEntry.xlsx 13 1 $option RGB
 python3 tools/_importTextData.py xlsx/data.xlsx 1 RGB $option
 
+# Rebuild host tools instead of running prebuilt binaries copied from src.
+make -C tools clean
+
 chmod +x _build.command
 ./_build.command $option
 

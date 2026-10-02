@@ -45,6 +45,8 @@ try:
     game.tick(90)
     shot('battle-menu')
     if gen2:
+        assert bytes(game.memory[0, 0x9620:0x9800]) == bytes(game.memory[1, 0x9620:0x9800]), 'Battle HUD overrides were not mirrored'
+    if gen2:
         exp_graphics = (rom.parent / 'gfx/gs/exp_bar.2bpp').read_bytes()
         assert bytes(game.memory[1, 0x9500:0x9500 + len(exp_graphics)]) == exp_graphics, 'EXP graphics missing from VRAM bank 1'
         tilemap = sym['wTileMap'][1]
@@ -59,6 +61,8 @@ try:
     press('down', 30)
     press('a', 120)
     shot('stats')
+    if gen2:
+        assert bytes(game.memory[0, 0x9620:0x9800]) == bytes(game.memory[1, 0x9620:0x9800]), 'Stats HUD/PP overrides were not mirrored'
     assert 'StatusScreen' in hits, 'Party stats did not open'
     press('a', 120)
     shot('stats-page-2')

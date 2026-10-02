@@ -225,9 +225,12 @@ CopyColorTilesToBank1::
 	push af
 	ld a, b
 	call SetRomBank
-	ld a, c
-	swap a
-	ld b, a
+	; Convert the tile count to a 16-bit byte count (HUD/textbox sets exceed 15 tiles).
+	ld b, 0
+REPT 4
+	sla c
+	rl b
+ENDR
 	di
 	ld a, 1
 	ldh [rVBK], a
@@ -238,7 +241,9 @@ CopyColorTilesToBank1::
 	ld a, [de]
 	inc de
 	ld [hli], a
-	dec b
+	dec bc
+	ld a, b
+	or c
 	jr nz, .loop
 	xor a
 	ldh [rVBK], a

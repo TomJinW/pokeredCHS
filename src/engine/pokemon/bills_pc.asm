@@ -8,17 +8,6 @@ ClearBillPCMenuMain_CHS: ;
 	call ClearScreenArea ;
 	ret ;
 
-ClearBillPCMenuSub_CHS: ;CHS_Fix 24 for refreshing the screen after looking at stat from bill's pc
-	hlcoord 6, $0A ;
-	ld b, 1 ;
-	ld c, 3 ;
-	call ClearScreenArea ;
-	hlcoord 6, $9 ;
-	ld b, 1 ;
-	ld c, 9 ;
-	call ClearScreenArea ;
-	ret ;
-
 ClearListView_CHS:
 	hlcoord 1, $D ;
 	ld b, 4 ;
@@ -165,6 +154,9 @@ BillsPC_::
 	call PrintText
 
 BillsPCMenu:
+	; The list may have borrowed map tiles for static Chinese names.
+	; Restore their map palettes before rebuilding the main PC menu.
+	call RunDefaultPaletteCommand
 	ld a, [wParentMenuItem]
 	ld [wCurrentMenuItem], a
 	ld hl, vChars2 tile $78
@@ -562,8 +554,9 @@ DisplayDepositWithdrawMenu:
 .donothing2
 	; call ReloadTilesetTilePatterns
 	call RunDefaultPaletteCommand
+	farcall SetBillsPCNamePalettes
 	call LoadGBPal
-	call ClearBillPCMenuSub_CHS
+	farcall ClearBillPCMenuSub_CHS
 	jp .loop
 
 DepositPCText:  db "DEPOSIT@"
