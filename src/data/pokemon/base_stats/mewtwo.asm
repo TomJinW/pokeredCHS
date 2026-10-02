@@ -7,7 +7,20 @@
 	db 3 ; catch rate
 	db 220 ; base exp
 
+IF GEN_2_GRAPHICS
+IF DEF(_RED)
+	INCBIN "gfx/pokemon/gs_pokemon/mewtwo/front_gold.pic", 0, 1 ; sprite dimensions
+ELIF DEF(_GREEN)
+	INCBIN "gfx/pokemon/gs_pokemon/mewtwo/front_silver.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/crystal_pokemon/mewtwo/front.pic", 0, 1 ; sprite dimensions
+ENDC
+ELIF DEF(_BLUE)
 	INCBIN "gfx/pokemon/front/mewtwo.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/front_rg/mewtwo.pic", 0, 1 ; sprite dimensions
+ENDC
+
 	dw MewtwoPicFront, MewtwoPicBack
 
 	db CONFUSION, DISABLE, SWIFT, PSYCHIC_M ; level 1 learnset
@@ -24,4 +37,4 @@
 	     FLASH
 	; end
 
-	db 0 ; padding
+	db BANK(MewtwoPicFront)

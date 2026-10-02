@@ -502,8 +502,8 @@ StartMenu_TrainerInfo::
 	; PKMNRB_Fix 03 Trainer Card transition screens can show brief garbage on DMG
 	ld a, [wOnSGB] ;
 	and a ;
-	call z, Delay3 ; 
-	
+	call z, Delay3 ;
+
 	call GBPalNormal
 	call WaitForTextScrollButtonPress ; wait for button press
 	call GBPalWhiteOut
@@ -690,7 +690,7 @@ TrainerInfo_DrawVerticalLine:
 StartMenu_SaveReset::
 	ld a, [wd72e]
 	bit 6, a ; is the player using the link feature?
-	jp nz, Init
+	jp nz, SoftReset
 	predef SaveSAV ; save the game
 	call LoadScreenTilesFromBuffer2 ; restore saved screen
 	jp HoldTextDisplayOpen

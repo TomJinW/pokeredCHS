@@ -7,7 +7,20 @@
 	db 45 ; catch rate
 	db 144 ; base exp
 
+IF GEN_2_GRAPHICS
+IF DEF(_RED)
+	INCBIN "gfx/pokemon/gs_pokemon/dragonair/front_gold.pic", 0, 1 ; sprite dimensions
+ELIF DEF(_GREEN)
+	INCBIN "gfx/pokemon/gs_pokemon/dragonair/front_silver.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/crystal_pokemon/dragonair/front.pic", 0, 1 ; sprite dimensions
+ENDC
+ELIF DEF(_BLUE)
 	INCBIN "gfx/pokemon/front/dragonair.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/front_rg/dragonair.pic", 0, 1 ; sprite dimensions
+ENDC
+
 	dw DragonairPicFront, DragonairPicBack
 
 	db WRAP, LEER, THUNDER_WAVE, NO_MOVE ; level 1 learnset
@@ -21,4 +34,4 @@
 	     REST,         THUNDER_WAVE, SUBSTITUTE,   SURF
 	; end
 
-	db 0 ; padding
+	db BANK(DragonairPicFront)

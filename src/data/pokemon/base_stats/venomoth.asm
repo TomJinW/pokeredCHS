@@ -7,7 +7,20 @@
 	db 75 ; catch rate
 	db 138 ; base exp
 
+IF GEN_2_GRAPHICS
+IF DEF(_RED)
+	INCBIN "gfx/pokemon/gs_pokemon/venomoth/front_gold.pic", 0, 1 ; sprite dimensions
+ELIF DEF(_GREEN)
+	INCBIN "gfx/pokemon/gs_pokemon/venomoth/front_silver.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/crystal_pokemon/venomoth/front.pic", 0, 1 ; sprite dimensions
+ENDC
+ELIF DEF(_BLUE)
 	INCBIN "gfx/pokemon/front/venomoth.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/front_rg/venomoth.pic", 0, 1 ; sprite dimensions
+ENDC
+
 	dw VenomothPicFront, VenomothPicBack
 
 	db TACKLE, DISABLE, POISONPOWDER, LEECH_LIFE ; level 1 learnset
@@ -20,4 +33,4 @@
 	     SWIFT,        REST,         PSYWAVE,      SUBSTITUTE
 	; end
 
-	db 0 ; padding
+	db BANK(VenomothPicFront)

@@ -7,7 +7,20 @@
 	db 45 ; catch rate
 	db 184 ; base exp
 
+IF GEN_2_GRAPHICS
+IF DEF(_RED)
+	INCBIN "gfx/pokemon/gs_pokemon/vileplume/front_gold.pic", 0, 1 ; sprite dimensions
+ELIF DEF(_GREEN)
+	INCBIN "gfx/pokemon/gs_pokemon/vileplume/front_silver.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/crystal_pokemon/vileplume/front.pic", 0, 1 ; sprite dimensions
+ENDC
+ELIF DEF(_BLUE)
 	INCBIN "gfx/pokemon/front/vileplume.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/front_rg/vileplume.pic", 0, 1 ; sprite dimensions
+ENDC
+
 	dw VileplumePicFront, VileplumePicBack
 
 	db STUN_SPORE, SLEEP_POWDER, ACID, PETAL_DANCE ; level 1 learnset
@@ -20,4 +33,4 @@
 	     CUT
 	; end
 
-	db 0 ; padding
+	db BANK(VileplumePicFront)

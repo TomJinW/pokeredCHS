@@ -7,7 +7,20 @@
 	db 45 ; catch rate
 	db 137 ; base exp
 
+IF GEN_2_GRAPHICS
+IF DEF(_RED)
+	INCBIN "gfx/pokemon/gs_pokemon/jynx/front_gold.pic", 0, 1 ; sprite dimensions
+ELIF DEF(_GREEN)
+	INCBIN "gfx/pokemon/gs_pokemon/jynx/front_silver.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/crystal_pokemon/jynx/front.pic", 0, 1 ; sprite dimensions
+ENDC
+ELIF DEF(_BLUE)
 	INCBIN "gfx/pokemon/front/jynx.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/front_rg/jynx.pic", 0, 1 ; sprite dimensions
+ENDC
+
 	dw JynxPicFront, JynxPicBack
 
 	db POUND, LOVELY_KISS, NO_MOVE, NO_MOVE ; level 1 learnset
@@ -22,4 +35,4 @@
 	     SUBSTITUTE
 	; end
 
-	db 0 ; padding
+	db BANK(JynxPicFront)

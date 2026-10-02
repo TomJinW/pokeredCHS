@@ -1,11 +1,12 @@
 #!/bin/bash
+set -euo pipefail
 filepath=$(cd "$(dirname "$0")"; pwd)
 cd "$filepath"
 # mkdir tmp
 
 echo Creating build directory...
 # rm -r buildRGB
-mkdir buildRGB
+mkdir -p buildRGB
 cp -r src/* buildRGB
 cd buildRGB
 
@@ -24,14 +25,14 @@ cd buildRGB
 # cd $filepath
 
 # python3 tools/_backup.py xlsx/xlsxList.txt xlsx/ 0
-clear
+: # Keep build output available in noninteractive terminals.
 
 # echo Which rgbds? Enter number and hit return.
 # echo 1. Original RGBDS installed with the system
 # echo 2. Modded RGBDS for CHINESE Characters in rgbds-cn/
 # read option
 
-if [ -z "${option}" ]
+if [ -z "${option:-}" ]
 then
     echo The Option is not set, using the default one.
     option=1

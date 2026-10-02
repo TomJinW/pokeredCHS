@@ -2,76 +2,42 @@ name: CI
 
 on:
   push:
-    branches: [ master ]
+    branches: [ CHS_MOD_RGB ]
   pull_request:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        gen_2_graphics: [0, 1]
+    env:
+      GEN_2_GRAPHICS: ${{ matrix.gen_2_graphics }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@master
-
-      - name: Checkout rgbds
-        uses: actions/checkout@master
+      - uses: actions/checkout@v6
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential bison libpng-dev pkg-config python3-venv
+          python3 -m venv .venv
+          .venv/bin/pip install openpyxl pyboy==2.7.0 Pillow
+          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+      - name: Checkout RGBDS
+        uses: actions/checkout@v6
         with:
-          path: rgbds
-          ref: v0.6.1
           repository: gbdev/rgbds
-
-      - name: Install rgbds
-        working-directory: rgbds
+          ref: v1.0.4
+          path: rgbds
+      - name: Install RGBDS
+        run: sudo make -C rgbds -j2 install
+      - name: Build CHS RGB color ROMs
+        run: bash _prepare.command
+      - name: Check new game, maps, saving, party stats and battles
         run: |
-          sudo make install
-
-      - name: Remove rgbds
-        run: |
-          rm -rf rgbds
-
-      - name: Compare
-        if: ${{ github.repository_owner == 'pret' }}
-        run: |
-          make DEBUG=1 -j$(nproc) compare
-          if ! git diff-index --quiet HEAD --; then
-            echo 'Uncommitted changes detected:'
-            git diff-index HEAD --
-            return 1
-          fi
-
-      - name: Make
-        if: ${{ github.repository_owner != 'pret' }}
-        run: |
-          make -j$(nproc)
-          if ! git diff-index --quiet HEAD --; then
-            echo 'Uncommitted changes detected:'
-            git diff-index HEAD --
-            return 1
-          fi
-
-      - name: Discord webhook
-        if: ${{ github.event_name == 'push' && github.repository_owner == 'pret' }}
-        env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: |
-          .github/webhook.sh
-
-      - name: Checkout symbols
-        if: ${{ github.event_name == 'push' && github.repository_owner == 'pret' }}
-        uses: actions/checkout@master
-        with:
-          path: symbols
-          ref: symbols
-
-      - name: Move symbols
-        if: ${{ github.event_name == 'push' && github.repository_owner == 'pret' }}
-        run: |
-          cp -v *.sym symbols/
-
-      - name: Update symbols
-        if: ${{ github.event_name == 'push' && github.repository_owner == 'pret' }}
-        uses: EndBug/add-and-commit@v7
-        with:
-          branch: symbols
-          cwd: "./symbols"
-          add: "*.sym"
-          message: ${{ github.event.commits[0].message }}
+          for version in red green blue; do
+            python tests/color_smoke.py "buildRGB/poke${version}.gbc" "$RUNNER_TEMP/color-$version"
+            python tests/color_dmg_smoke.py "buildRGB/poke${version}.gbc" "$RUNNER_TEMP/dmg-$version"
+            python tests/color_battle_smoke.py "buildRGB/poke${version}_debug.gbc" "$RUNNER_TEMP/battle-$version"
+          done
+      - name: Check tracked source files were not regenerated
+        run: git diff --exit-code

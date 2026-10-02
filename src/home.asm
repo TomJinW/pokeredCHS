@@ -11,6 +11,51 @@ INCLUDE "home/clear_sprites.asm"
 INCLUDE "home/copy.asm"
 
 
+SECTION "ColorizationHome", ROM0
+
+InitializeColor:
+	cp $11
+	jr nz, .IsNotGBC
+	call _InitGbcMode
+	jp _Start
+
+.IsNotGBC
+	jpfar RunDmgError
+
+
+; Indirect function callers for color code
+
+_InitGbcMode:
+	jpfar InitGbcMode
+
+
+; Called once for each sprite. This needs to preserve variables, so it can't use
+; BankSwitch.
+_ColorOverworldSprite::
+	ldh [hColorHackTmp], a ; Need to preserve value of 'a'
+
+	ldh a, [hLoadedROMBank]
+	push af
+
+	ld a, BANK(ColorOverworldSprite)
+	call SetRomBank
+
+	ldh a, [hColorHackTmp]
+	call ColorOverworldSprite
+
+	ldh [hColorHackTmp], a
+	pop af
+	call SetRomBank
+	ldh a, [hColorHackTmp]
+	ret
+
+
+; Soft reset code (clears memory then goes to normal code)
+SoftReset::
+	CALL_INDIRECT ClearGbcMemory
+	jp SoftReset_orig
+
+
 SECTION "Home", ROM0
 
 INCLUDE "home/start.asm"
@@ -41,7 +86,6 @@ INCLUDE "data/items/marts.asm"
 INCLUDE "home/overworld_text.asm"
 INCLUDE "home/uncompress.asm"
 INCLUDE "home/reset_player_sprite.asm"
-INCLUDE "home/fade_audio.asm"
 INCLUDE "home/text_script.asm"
 INCLUDE "home/start_menu.asm"
 INCLUDE "home/count_set_bits.asm"
@@ -83,6 +127,122 @@ INCLUDE "home/predef.asm"
 INCLUDE "home/hidden_objects.asm"
 INCLUDE "home/predef_text.asm"
 
+
+; Note: this saves rSVBK before calling an interrupt. It would also make sense to save
+; rVBK. However, doing that would break the code that fixes the ss anne's palettes on
+; departure. Instead, just be careful not to set the vram bank to 1 while interrupts are
+; enabled...? (Or better yet do the ss anne fix properly...)
+InterruptWrapper:
+	push af
+	push bc
+	push de
+	ldh a, [rSVBK]
+	ld b, a
+
+	ldh a, [hLoadedROMBank]
+	ld c, a
+
+	; Change ROM bank if an interrupt occurred in the middle of DelayFrameHook
+	ldh a, [hDelayFrameHookBank]
+	and a
+	jr z, .notInDelayFrame
+	; Change rom bank
+	dec a
+	call SetRomBank
+.notInDelayFrame
+
+	xor a
+	ldh [rSVBK], a
+	ld de, .ret
+	push de
+	jp hl
+.ret
+	ld a, b
+	ldh [rSVBK], a
+	ld a, c
+	call SetRomBank
+	pop de
+	pop bc
+	pop af
+	pop hl
+	reti
+
+; Whenever DelayFrame is called, update the sprites.
+; This is done here instead of at vblank to prevent sprite wobbliness when scrolling.
+; In some situations, DelayFrame is not called every frame, and this could be problematic.
+; But I think when sprites are being animated or moved around, it is always called.
+DelayFrameHook:
+	push bc
+	push de
+	push hl
+
+	ldh a, [rSVBK]
+	ld b, a
+	xor a
+	ldh [rSVBK], a
+	push bc ; Save wram bank
+
+	; Save the current rom bank to a variable. This is important because the game does
+	; not expect the "DelayFrame" function to change the rom bank. If an interrupt
+	; occurs in the middle of this hook, the interrupt wrapper will know to restore
+	; the rom bank.
+	; An alternative solution would be to use "di/ei", but that was the cause of
+	; graphical corruption in the pokemart when getting oak's parcel.
+	ldh a, [hLoadedROMBank]
+	inc a
+	ldh [hDelayFrameHookBank], a
+
+	; Calling "PrepareOAMData" here instead of at vblank to prevent sprite wobbliness
+	CALL_INDIRECT PrepareOAMData
+	jr z, .spritesDrawn
+
+	CALL_INDIRECT ColorNonOverworldSprites
+.spritesDrawn
+
+	; Clear hDelayFrameHookBank. (No need to reload the bank; that's done
+	; automatically by CALL_INDIRECT.)
+	xor a
+	ldh [hDelayFrameHookBank], a
+
+	pop af
+	ldh [rSVBK], a ; Restore wram bank
+
+	ld a, 1
+	ldh [hVBlankOccurred], a
+	pop hl
+	pop de
+	pop bc
+	ret
+
 db $FF
 MissingNoSprite::
     db $11
+SECTION "CHS Color Tile Upload", ROM0
+; b: source ROM bank, c: tile count, de: source, hl: VRAM destination.
+; Do not leave VBK=1 while interrupts can run: CHS uploads glyphs to bank 0.
+CopyColorTilesToBank1::
+	ldh a, [hLoadedROMBank]
+	push af
+	ld a, b
+	call SetRomBank
+	ld a, c
+	swap a
+	ld b, a
+	di
+	ld a, 1
+	ldh [rVBK], a
+.loop
+	ldh a, [rSTAT]
+	and 2
+	jr nz, .loop
+	ld a, [de]
+	inc de
+	ld [hli], a
+	dec b
+	jr nz, .loop
+	xor a
+	ldh [rVBK], a
+	pop af
+	call SetRomBank
+	ei
+	ret

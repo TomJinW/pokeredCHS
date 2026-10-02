@@ -158,3 +158,78 @@ pokeredCHS/buildRGB (精灵宝可梦红·绿·蓝)
 	
 	
 	
+
+
+## GBC 彩色移植
+
+本节针对 `CHS_MOD_RGB` 分支。移植来源为 `pokered-gbc` 提交 `c1a3b6c5`，以该仓库 `origin/pokered` 提交 `fbcf7d0e` 为参考提取彩色改动，接入汉化基线 `e47a1e5b`。
+
+### 构建入口与产物
+
+```sh
+bash _prepare.command
+```
+
+仍由 `src/` 和 `src/xlsx/` 生成 `buildRGB/`，再编译红、绿、蓝的普通版、调试版和 VC 派生 ROM。不要直接在 `buildRGB/` 修改长期维护的源码。脚本遇到导入或编译错误会立即停止，避免复制旧 ROM。默认并行编译数为 4，可通过 `JOBS=2 bash _prepare.command` 调整。
+
+- 普通版：`buildRGB/pokered.gbc`、`buildRGB/pokegreen.gbc`、`buildRGB/pokeblue.gbc`。
+- 调试版：上述名称加 `_debug`，在标题画面按住 Select 进入调试菜单。
+- 整理后的产物：`buildRGB/roms/rgb/`，默认工具模式使用 `.1.gbc` / `.1.patch` 后缀。
+- 所有 ROM 均为 2 MiB、MBC3+RAM+BATTERY、32 KiB SRAM，设置为 GBC 专用。
+
+### 移植适配
+
+- `src/color/` 实现地图、精灵、战斗、菜单、动画和调色板刷新；第二世代风格的界面和训练家资源位于 `gfx/gs/`、`gfx/gstrainers/`。
+- 中文字库、输入法、中文标题、字符编码和文本排版继续采用 CHS 实现；图像升级不替换中文资源。
+- CHS 的跨银行调用入口从 `rst $00` 调整到 `rst $18`，给彩色地图更新保留入口；中断包装器保存并恢复 ROM/WRAM 银行。
+- 经验条使用显存 bank 1 的 `$50–$58` 图块，已捕获标记使用 `$59`。这些编号避开 CHS 的 `$80–$eb` 动态字形缓存，防止菜单备份恢复时被误当成中文字符。
+- 新增经验条工作变量位于原有存档数据范围之后。SRAM 符号及队伍、主数据、盒子数据的 WRAM 起止地址与汉化基线一致。
+- 绿版增加独立菜单颜色，训练家图像通过符号定位银行，MissingNo 的替代图像也使用新的图像银行。
+
+### 切换 Gen 1 / Gen 2 图像
+
+默认 `GEN_2_GRAPHICS=1`，红／绿／蓝分别使用金／银／水晶素材。可直接通过环境变量切换，无需编辑源码：
+
+```sh
+GEN_2_GRAPHICS=0 bash _prepare.command  # 第一世代原版图像
+GEN_2_GRAPHICS=1 bash _prepare.command  # 金银水晶图像（默认）
+```
+
+两种模式均输出到 `buildRGB/`，后一次构建会覆盖该目录下同名 ROM；需要同时保留时请先复制产物。该开关也可通过 `src/includes.asm` 的默认值设置；环境变量优先。使用 `_prepare.command` 会强制重建所有目标，避免切换后复用另一模式的对象文件。
+
+Gen 1 模式仍为彩色 GBC 游戏，使用原版训练家、战斗 HUD 和放大的背面图，不显示 Gen 2 经验条。红绿版正面图来自 `gfx/pokemon/front_rg/`，蓝版来自 `gfx/pokemon/front/`，共用 `gfx/pokemon/back/`；各版基础数据读取对应正面图的尺寸。已分别验证两种模式的三版普通／调试／VC 构建，以及三版新游戏、存档和战斗流程；CI 同时覆盖两种模式。
+
+### 宝可梦图像的版本分配
+
+- 红版使用 `src/gfx/pokemon/gs_pokemon/<种类>/front_gold.png`，绿版使用同目录的 `front_silver.png`；两版共用金银的 `back.png`。
+- 蓝版使用 `src/gfx/pokemon/crystal_pokemon/<种类>/front.png` 和 `back.png`。正面 PNG 已裁成一张静态图，不包含动画帧。
+- 水晶静态帧依据参考仓库 `pokecrystal/engine/gfx/load_pics.asm` 的 `_GetFrontpic` / `PadFrontpic` 和 `pokecrystal/tools/pokemon_animation_graphics.c` 的 `write_graphics`：第一张方形帧原样放在解压数据开头，静态加载只取这一帧。对应输入 PNG 最上方的 `宽 × 宽` 区域；动画结束时 `PokeAnim_DeinitFrames` 恢复基础图。
+- 两个素材目录仅保留第一代 151 种所需的 755 张 PNG（每种金银 3 张、水晶 2 张）。PNG 用四级灰度保存原来的调色板索引，继续使用游戏内物种调色板；没有按彩色图片亮度重新排序颜色。
+- 已移除旧的 `gsfront`、`gsback`，以及导入素材中的第二代宝可梦、动画数据和预编译文件。`front`、`front_rg`、`back` 已从 Git 恢复，供 Gen 1 模式使用。博物馆的两张化石图片保留在 `src/gfx/fossils/`。
+- `gfx/pics.asm` 和物种基础数据按编译版本同时选择图像与尺寸，MissingNo 的占位图也随版本使用对应的超音蝠图像。`_prepare.command` 会生成各版本的压缩图像，无需参考仓库参与构建。
+
+### 黑白 Game Boy 提示
+
+提示图片为 `src/gfx/splash/dmg_notice.png`，由 `src/tools/generate_dmg_notice.py` 提取现有 DFS 中文字库和英文图块生成。需要调整文字时修改脚本并运行 `python3 src/tools/generate_dmg_notice.py`（需要 Pillow），然后执行 `_prepare.command`。正常构建直接使用 PNG，不依赖中文动态字库初始化，原提示音流程保留。
+
+### 自动验证
+
+在独立 Python 环境安装 `pyboy==2.7.0` 和 `Pillow` 后运行：
+
+```sh
+for version in red green blue; do
+  python tests/color_smoke.py "buildRGB/poke${version}.gbc" "/tmp/color-${version}"
+  python tests/color_dmg_smoke.py "buildRGB/poke${version}.gbc" "/tmp/dmg-${version}"
+  python tests/color_battle_smoke.py "buildRGB/poke${version}_debug.gbc" "/tmp/battle-${version}"
+done
+```
+
+测试使用临时 SRAM，不读取或覆盖玩家存档，输出截图和 JSON 报告。基础测试通过真实按键流程覆盖中文开场、命名、上下楼、进入真新镇、保存和重新启动读档。战斗测试覆盖调试战斗、队伍列表、两页能力界面、击败对手和经验条；为稳定触发胜利，会把内置调试招式槽设置为冲浪，并检查经验条显存数据和颜色属性。
+
+本次本地验证使用 RGBDS 1.0.4、PyBoy 2.7.0：
+
+- 三个版本的普通版、调试版、VC 派生 ROM 和补丁均构建成功；另在不含已有构建产物的临时目录完成完整构建。
+- 普通版和 VC 派生 ROM 与临时干净构建逐字节一致。调试版保留原导入工具生成的构建日期/时间，因此不同时间构建的调试 ROM 校验值可能不同。
+- 三个版本通过上述模拟器测试；从未彩色化汉化基线新建的一份存档可在彩色红版加载。
+
+尚未完成全剧情通关、双机联机、真机及 3DS VC 验证。VC 补丁生成成功仅说明构建链路有效，不代表已验证 3DS 无线联机或平台兼容性。

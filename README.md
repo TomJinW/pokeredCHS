@@ -4,6 +4,14 @@
 
 本项目的彩色汉化移植分支 `CHS_MOD_RGB_COL` 基于 [dannye/pokered-gbc](https://github.com/dannye/pokered-gbc) 的彩色化实现，移植了地图与精灵调色板、彩色显示系统，以及第二世代风格的图像、战斗界面和经验条。感谢该项目作者及贡献者；原项目的说明与源码请参见上述链接。
 
+## 当前分支：GBC 彩色汉化移植
+
+`CHS_MOD_RGB` 已移植 `pokered-gbc` 的彩色显示系统、第二世代宝可梦/训练家图像、战斗界面与经验条。保留本分支的中文文本、动态字库、拼音输入法、中文标题及红/绿/蓝的游戏内容差异。
+
+**本分支现在生成 GBC 专用 ROM。** 下文关于黑白 Game Boy/SGB 的兼容性说明描述的是原汉化版本，不适用于此次彩色移植。
+
+在仓库根目录运行 `bash _prepare.command`。普通版输出在 `buildRGB/pokered.gbc`、`buildRGB/pokegreen.gbc`、`buildRGB/pokeblue.gbc`；详细移植说明、构建产物和验证方式见 [README.build.md](README.build.md#gbc-彩色移植)。
+
 [pret/pokered 原始 README.md](README.O.md)
 
 ## 总结

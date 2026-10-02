@@ -181,14 +181,13 @@ VermilionDock_1dc7c:
 
 VermilionDock_EraseSSAnne:
 ; Fill the area the S.S. Anne occupies in BG map 0 with water tiles.
-	ld hl, wVermilionDockTileMapBuffer
-	ld bc, wVermilionDockTileMapBufferEnd - wVermilionDockTileMapBuffer
-	ld a, $14 ; water tile
-	call FillMemory
-	hlbgcoord 0, 10
-	ld de, wVermilionDockTileMapBuffer
-	lb bc, BANK(wVermilionDockTileMapBuffer), 12
-	call CopyVideoData
+; HAX: call another function to do this (also updates palettes).
+	CALL_INDIRECT EraseSSAnneWithColor
+
+; Padding to prevent data shifting
+rept 17
+	nop
+endr
 
 ; Replace the blocks of the lower half of the ship with water blocks. This
 ; leaves the upper half alone, but that doesn't matter because replacing any of

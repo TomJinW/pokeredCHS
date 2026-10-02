@@ -7,7 +7,20 @@
 	db 120 ; catch rate
 	db 118 ; base exp
 
+IF GEN_2_GRAPHICS
+IF DEF(_RED)
+	INCBIN "gfx/pokemon/gs_pokemon/nidorino/front_gold.pic", 0, 1 ; sprite dimensions
+ELIF DEF(_GREEN)
+	INCBIN "gfx/pokemon/gs_pokemon/nidorino/front_silver.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/crystal_pokemon/nidorino/front.pic", 0, 1 ; sprite dimensions
+ENDC
+ELIF DEF(_BLUE)
 	INCBIN "gfx/pokemon/front/nidorino.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/front_rg/nidorino.pic", 0, 1 ; sprite dimensions
+ENDC
+
 	dw NidorinoPicFront, NidorinoPicBack
 
 	db LEER, TACKLE, HORN_ATTACK, NO_MOVE ; level 1 learnset
@@ -20,4 +33,4 @@
 	     BIDE,         SKULL_BASH,   REST,         SUBSTITUTE
 	; end
 
-	db 0 ; padding
+	db BANK(NidorinoPicFront)

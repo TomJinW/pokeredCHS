@@ -137,11 +137,16 @@ StatusScreen:
 	push af
 	xor a
 	ldh [hTileAnimations], a
+IF GEN_2_GRAPHICS
+	hlcoord 19, 3
+	lb bc, 2, 8
+ELSE
 	hlcoord 19, 1
 	lb bc, 6, 10
+ENDC
 	call DrawLineBox ; Draws the box around name, HP and status
-	ld de, -6
-	add hl, de
+	hlcoord 2, 7
+	nop
 	ld [hl], CHARVAL("<DOT>")
 	dec hl
 	ld [hl], CHARVAL("№")
@@ -156,16 +161,16 @@ StatusScreen:
 	ld hl, wStatusScreenHPBarColor
 	call GetHealthBarColor
 	ld b, SET_PAL_STATUS_SCREEN
-	call RunPaletteCommand
-	hlcoord 16, 6
+	call StatusScreenHook ; HAX: Draws EXP bar if GEN_2_GRAPHICS is set
+	hlcoord 16, 7
 	ld de, wLoadedMonStatus
 	call PrintStatusCondition_StatusScreen ;call PrintStatusCondition
 	jr nz, .StatusWritten
-	hlcoord 16, 6
+	hlcoord 16, 7
 	ld de, OKText
 	call PlaceString ; "OK"
 .StatusWritten
-	hlcoord 12, 6 ;hlcoord 9, 6
+	hlcoord 12, 7 ;hlcoord 9, 6
 	ld de, StatusText
 	call PlaceString ; "STATUS/"
 	hlcoord 16, 2 ;hlcoord 14, 2
@@ -414,8 +419,14 @@ StatusScreen2:
 	hlcoord 9, 3 ;hlcoord 9, 2
 	lb bc, 4, 10 ;lb bc, 5, 10
 	call ClearScreenArea ; Clear under name
+IF GEN_2_GRAPHICS
+	call StatusScreen2Hook
+	nop
+	nop
+ELSE
 	hlcoord 19, 3
 	ld [hl], $78
+ENDC
 	hlcoord 0, 8
 	ld b, 8
 	ld c, 18
@@ -571,10 +582,10 @@ CalcExpToLevelUp:
 
 StatusScreenExpText:
 	db   "EXP POINTS"
-	next "LEVEL UP@"
+	next $D3, $D4, "@"
 
 StatusScreenToText:
-	db "to@"
+	db $D5, " @"
 
 StatusScreen_ClearName:
 	ld bc, 10

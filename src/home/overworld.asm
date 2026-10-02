@@ -700,7 +700,7 @@ PlayMapChangeSound::
 	ld a, [wMapPalOffset]
 	and a
 	ret nz
-	jp GBFadeOutToBlack
+	jp GBFadeOutToWhite ; HAX: Fade to white instead of black. Looks nicer IMO.
 
 CheckIfInOutsideMap::
 ; If the player is in an outside map (a town or route), set the z flag
@@ -877,13 +877,13 @@ LoadTilesetTilePatternData::
 	ld h, a
 	ld de, vTileset
 
-	ld a, [wTempSpace] ; CHS_FIX 04 
+	ld a, [wTempSpace] ; CHS_FIX 04
 	cp 1 ;
 	ld bc, $600 ;
 	jr nz, .finish ;
 	ld bc, $300 ;
 .finish ;
-	
+
 	ld a, [wTilesetBank]
 	jp FarCopyData2
 
@@ -2325,31 +2325,12 @@ LoadMapData::
 	call LoadTileBlockMap
 	call LoadTilesetTilePatternData
 	call LoadCurrentMapView
-; copy current map view to VRAM
-	hlcoord 0, 0
-	ld de, vBGMap0
-	ld b, SCREEN_HEIGHT
-.vramCopyLoop
-	ld c, SCREEN_WIDTH
-.vramCopyInnerLoop
-	ld a, [hli]
-	ld [de], a
-	inc e
-	dec c
-	jr nz, .vramCopyInnerLoop
-	ld a, BG_MAP_WIDTH - SCREEN_WIDTH
-	add e
-	ld e, a
-	jr nc, .noCarry
-	inc d
-.noCarry
-	dec b
-	jr nz, .vramCopyLoop
+	ld b, SET_PAL_OVERWORLD
+	call RunPaletteCommand
+	call _LoadMapVramAndColors
 	ld a, $01
 	ld [wUpdateSpritesEnabled], a
 	call EnableLCD
-	ld b, SET_PAL_OVERWORLD
-	call RunPaletteCommand
 	call LoadPlayerSpriteGraphics
 	ld a, [wd732]
 	and 1 << 4 | 1 << 3 ; fly warp or dungeon warp
@@ -2364,6 +2345,11 @@ LoadMapData::
 	ldh [hLoadedROMBank], a
 	ld [MBC1RomBank], a
 	ret
+
+; HAX: Padding to prevent data shifting
+rept $17
+	nop
+endr
 
 ; function to switch to the ROM bank that a map is stored in
 ; Input: a = map number

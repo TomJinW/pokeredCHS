@@ -7,7 +7,20 @@
 	db 255 ; catch rate
 	db 62 ; base exp
 
+IF GEN_2_GRAPHICS
+IF DEF(_RED)
+	INCBIN "gfx/pokemon/gs_pokemon/ekans/front_gold.pic", 0, 1 ; sprite dimensions
+ELIF DEF(_GREEN)
+	INCBIN "gfx/pokemon/gs_pokemon/ekans/front_silver.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/crystal_pokemon/ekans/front.pic", 0, 1 ; sprite dimensions
+ENDC
+ELIF DEF(_BLUE)
 	INCBIN "gfx/pokemon/front/ekans.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/front_rg/ekans.pic", 0, 1 ; sprite dimensions
+ENDC
+
 	dw EkansPicFront, EkansPicBack
 
 	db WRAP, LEER, NO_MOVE, NO_MOVE ; level 1 learnset
@@ -20,4 +33,4 @@
 	     SUBSTITUTE,   STRENGTH
 	; end
 
-	db 0 ; padding
+	db BANK(EkansPicFront)

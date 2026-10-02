@@ -7,7 +7,20 @@
 	db 190 ; catch rate
 	db 114 ; base exp
 
+IF GEN_2_GRAPHICS
+IF DEF(_RED)
+	INCBIN "gfx/pokemon/gs_pokemon/koffing/front_gold.pic", 0, 1 ; sprite dimensions
+ELIF DEF(_GREEN)
+	INCBIN "gfx/pokemon/gs_pokemon/koffing/front_silver.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/crystal_pokemon/koffing/front.pic", 0, 1 ; sprite dimensions
+ENDC
+ELIF DEF(_BLUE)
 	INCBIN "gfx/pokemon/front/koffing.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/front_rg/koffing.pic", 0, 1 ; sprite dimensions
+ENDC
+
 	dw KoffingPicFront, KoffingPicBack
 
 	db TACKLE, SMOG, NO_MOVE, NO_MOVE ; level 1 learnset
@@ -19,4 +32,4 @@
 	     EXPLOSION,    SUBSTITUTE
 	; end
 
-	db 0 ; padding
+	db BANK(KoffingPicFront)

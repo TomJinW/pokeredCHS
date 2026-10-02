@@ -144,7 +144,7 @@ UpdateHPBar_AnimateHPBar:
 	push af
 	push de
 	ld d, $6
-	call DrawHPBar
+	call DrawHPBarWithColor ; HAX: call changed to update color as well
 	ld c, 2
 	call DelayFrames
 	pop de
@@ -214,18 +214,18 @@ UpdateHPBar_PrintHPNumber:
 	ld a, [wHPBarOldHP + 1]
 	ld [wHPBarTempHP], a
 	push hl
-	ld de, $15 ; CHS_Fix 18 
-	ld a, [wHPBarType] ; CHS_Fix 18 
-	cp a, $2 ; CHS_Fix 18 
-	; ldh a, [hUILayoutFlags] 
-	; bit 0, a ; CHS_Fix 18 
-	; jr z, .hpBelowBar ; CHS_Fix 18 
-	; ld de, $9 ; CHS_Fix 18 
-	; jr .next ; CHS_Fix 18 
-	jr nz, .next ; CHS_Fix 18 
-	ld de, -SCREEN_WIDTH ; CHS_Fix 18 
-; .hpBelowBar ; CHS_Fix 18 
-; 	ld de, $15 ; CHS_Fix 18 
+	ld de, $15 ; CHS_Fix 18
+	ld a, [wHPBarType] ; CHS_Fix 18
+	cp a, $2 ; CHS_Fix 18
+	; ldh a, [hUILayoutFlags]
+	; bit 0, a ; CHS_Fix 18
+	; jr z, .hpBelowBar ; CHS_Fix 18
+	; ld de, $9 ; CHS_Fix 18
+	; jr .next ; CHS_Fix 18
+	jr nz, .next ; CHS_Fix 18
+	ld de, -SCREEN_WIDTH ; CHS_Fix 18
+; .hpBelowBar ; CHS_Fix 18
+; 	ld de, $15 ; CHS_Fix 18
 .next
 	add hl, de
 	push hl

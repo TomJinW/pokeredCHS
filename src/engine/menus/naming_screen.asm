@@ -89,16 +89,19 @@ DisplayNamingScreen:
 	call GBPalWhiteOutWithDelay3
 	call ClearScreen
 	call UpdateSprites
-	ld b, SET_PAL_GENERIC
+
+	; HAX: Use command $0f instead of $08
+	ld b, SET_PAL_NAMING_SCREEN
 	call RunPaletteCommand
+
 	call LoadHpBarAndStatusTilePatterns
-	
+
 	farcall LoadMonPartySpriteGfx
 	hlcoord 0, 4
 	lb bc, 9, 18
 	call TextBoxBorder
 	call LoadFontTilePatterns ;Fix Naming Screen CHS_Fix
-	farcall DFSSetAlphabetCache 
+	farcall DFSSetAlphabetCache
 	call ResetPinyinBuffer
 	call LoadEDTile
 	ld a, 0
@@ -106,10 +109,10 @@ DisplayNamingScreen:
 	call PrintNamingText
 
 
-	
 
-	
-	
+
+
+
 	ld a, 4 ;ld a, 3
 	ld [wTopMenuItemY], a
 	ld a, 1
@@ -448,7 +451,7 @@ HandleLine7:
 
 
 HandleLine5:
-	ld [wTempTopMenuItemX], a 
+	ld [wTempTopMenuItemX], a
 	ld a, [wCurrentMenuItem]
 	cp 5
 	ret nz
@@ -476,7 +479,7 @@ LoadEDTile:
 	; to fix the graphical bug on poor emulators
 	;lb bc, BANK(ED_Tile), (ED_TileEnd - ED_Tile) / $8
 	jp CopyVideoDataDouble
- 
+
 ED_Tile:
 	INCBIN "gfx/font/ED.1bpp"
 ED_TileEnd:
@@ -487,7 +490,7 @@ UpdateInputMethodText:
 	ld hl, InputPointerTable
 	ld a, [wIMEAlphabetCase]
 	add a
-	ld b, 0 
+	ld b, 0
 	ld c, a
 	add hl, bc
 	ld a, [hli]
@@ -507,7 +510,7 @@ PrintAlphabet:
 	ld hl, AlphaPointerTable
 	ld a, [wIMEAlphabetCase]
 	add a
-	ld b, 0 
+	ld b, 0
 	ld c, a
 	add hl, bc
 	ld a, [hli]
@@ -595,7 +598,7 @@ PrintAlphabet:
 ; LowerCaseAlphabetL3:
 ; 	db "s t u v w x y z <ED>@"
 
-	
+
 ; PunctuationAlphabetL1:
 ; 	db "× ( ) : ; [ ] <PK> <MN>@"
 ; PunctuationAlphabetL2:

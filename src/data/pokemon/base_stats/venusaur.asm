@@ -7,7 +7,20 @@
 	db 45 ; catch rate
 	db 208 ; base exp
 
+IF GEN_2_GRAPHICS
+IF DEF(_RED)
+	INCBIN "gfx/pokemon/gs_pokemon/venusaur/front_gold.pic", 0, 1 ; sprite dimensions
+ELIF DEF(_GREEN)
+	INCBIN "gfx/pokemon/gs_pokemon/venusaur/front_silver.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/crystal_pokemon/venusaur/front.pic", 0, 1 ; sprite dimensions
+ENDC
+ELIF DEF(_BLUE)
 	INCBIN "gfx/pokemon/front/venusaur.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/front_rg/venusaur.pic", 0, 1 ; sprite dimensions
+ENDC
+
 	dw VenusaurPicFront, VenusaurPicBack
 
 	db TACKLE, GROWL, LEECH_SEED, VINE_WHIP ; level 1 learnset
@@ -20,4 +33,4 @@
 	     CUT
 	; end
 
-	db 0 ; padding
+	db BANK(VenusaurPicFront)

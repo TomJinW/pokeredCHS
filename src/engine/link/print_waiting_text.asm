@@ -1,4 +1,4 @@
-PrintWaitingText::
+PrintWaitingText_orig: ; Name changed so color hack can hijack this
 	; hlcoord 3, 10
 	hlcoord 2, 8
 	ld b, 2

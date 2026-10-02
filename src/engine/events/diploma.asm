@@ -4,7 +4,7 @@ DisplayDiploma::
 	call SaveScreenTilesToBuffer2
 	call GBPalWhiteOutWithDelay3
 	call ClearScreen
-	xor a
+	ld a, $ff
 	ld [wUpdateSpritesEnabled], a
 	ld hl, wd730
 	set 6, [hl]
@@ -31,7 +31,7 @@ DisplayDiploma::
 	ld h, [hl]
 	ld l, a
 	call PlaceString
- 
+
 	push af
 	ld a, 0
 	lb bc, 6, 15
@@ -47,7 +47,7 @@ DisplayDiploma::
 
 
 
-	
+
 	hlcoord 10, 4
 	ld de, wPlayerName
 	call PlaceString

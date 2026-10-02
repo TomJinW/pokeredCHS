@@ -1,16 +1,17 @@
 #!/bin/bash
+set -euo pipefail
 filepath=$(cd "$(dirname "$0")"; pwd)
 cd "$filepath"
-option=$1
+option=${1:-1}
 if [[ $option -eq 1 ]]
 then
-make --always-make CHAR_FLAGS=
+make --always-make -j"${JOBS:-4}" CHAR_FLAGS=
 else
-make --always-make RGBDS=rgbds-cn/ CHAR_FLAGS="-D RGBDS_WCHAR"
+make --always-make -j"${JOBS:-4}" RGBDS=rgbds-cn/ CHAR_FLAGS="-D RGBDS_WCHAR"
 fi
 
-mkdir roms
-mkdir roms/rgb
+mkdir -p roms
+mkdir -p roms/rgb
 
 cp pokered.gbc roms/rgb/pokered."$option".gbc
 cp pokered_vc.gbc roms/rgb/pokered_vc."$option".gbc

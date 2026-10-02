@@ -15,7 +15,8 @@ CableClub_DoBattleOrTrade:
 	ld b, 2
 	ld c, 12
 	call CableClub_TextBoxBorder
-	hlcoord 4, 10
+	call CableClub_DoBattleOrTrade_ColorHook
+	;hlcoord 4, 10
 	ld de, PleaseWaitString
 	call PlaceString
 	ld hl, wPlayerNumHits
@@ -528,7 +529,7 @@ TradeCenter_SelectMon:
 	ld [wInitListType], a
 	callfar InitList ; the list isn't used
 	call TradeCenter_DisplayStats
-	
+
 	; call LoadScreenTilesFromBuffer1
 	; something to add
 	jp .playerMonMenu
@@ -665,6 +666,7 @@ TradeCenter_PushPokemonNames2:
 	ret
 
 TradeCenter_DrawPartyLists:
+	call TradeCenter_DrawPartyLists_ColorHook
 	; CHS_Fix draw_party list
 	; hlcoord 0, 0
 	; ld b, 6
@@ -737,7 +739,7 @@ TradeCenter_PrintPartyListNames:
 TradeCenter_Trade:
 	ld c, 100
 	call DelayFrames
-	
+
 	; something to do
 	; push af
 	; coord hl, 2, $C
@@ -749,7 +751,7 @@ TradeCenter_Trade:
 	; ld c, 6
 	; call ClearScreenArea
 	; pop af
-	
+
 	xor a
 	ld [wSerialExchangeNybbleSendData + 1], a ; unnecessary
 	ld [wSerialExchangeNybbleReceiveData], a

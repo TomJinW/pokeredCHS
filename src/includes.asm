@@ -1,4 +1,12 @@
 INCLUDE "charmap.asm"
+INCLUDE "macros/color.asm"
+INCLUDE "color/wram.asm"
+INCLUDE "constants/color_compat.asm"
+
+IF !DEF(GEN_2_GRAPHICS)
+DEF GEN_2_GRAPHICS EQU 1
+ENDC
+ASSERT GEN_2_GRAPHICS == 0 || GEN_2_GRAPHICS == 1
 
 INCLUDE "macros/asserts.asm"
 INCLUDE "macros/const.asm"
@@ -49,3 +57,5 @@ INCLUDE "constants/tileset_constants.asm"
 INCLUDE "constants/event_constants.asm"
 INCLUDE "constants/text_constants.asm"
 INCLUDE "constants/menu_constants.asm"
+
+INCLUDE "color/data/map_palette_constants.asm"

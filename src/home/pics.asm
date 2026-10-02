@@ -8,46 +8,27 @@ UncompressMonSprite::
 	ld [wSpriteInputPtr], a    ; fetch sprite input pointer
 	ld a, [hl]
 	ld [wSpriteInputPtr+1], a
-; define (by index number) the bank that a pokemon's image is in
-; index = MEW:             bank $1
-; index = FOSSIL_KABUTOPS: bank $B
-;       index < $1F:       bank $9 ("Pics 1")
-; $1F ≤ index < $4A:       bank $A ("Pics 2")
-; $4A ≤ index < $74:       bank $B ("Pics 3")
-; $74 ≤ index < $99:       bank $C ("Pics 4")
-; $99 ≤ index:             bank $D ("Pics 5")
-	ld a, [wcf91]
-	ld b, a
-	cp MEW
-	ld a, BANK(MewPicFront)
-	jr z, .GotBank
-	ld a, b
+
+	; HAX: code from Danny-E33's hack
+	; Each pokemon's picture bank is defined with an unused byte in its stats.
+	ld a, [wcf91] ; get Pokémon ID
+	ld b, BANK(FossilKabutopsPic)
 	cp FOSSIL_KABUTOPS
-	ld a, BANK(FossilKabutopsPic)
-	jr z, .GotBank
+	jr z, .RecallBank
+	cp FOSSIL_AERODACTYL
+	jr z, .RecallBank
+	cp MON_GHOST
+	jr z, .RecallBank
+
+	ld a, [wMonHPicBank] ; Get bank from base stats
+	jr .GotBank
+.RecallBank
 	ld a, b
-	cp PINSIR + 1
-	ld a, BANK(PinsirPicFront)
-	jr c, .GotBank
-	ld a, b
-	cp POLIWAG + 1
-	ld a, BANK(PoliwagPicFront)
-	jr c, .GotBank
-	ld a, b
-	cp POLIWRATH + 1
-	ld a, BANK(PoliwrathPicFront)
-	jr c, .GotBank
-	ld a, b
-	cp HAUNTER + 1
-	ld a, BANK(HaunterPicFront)
-	jr c, .GotBank
-	ld a, b
-	cp SQUIRTLE + 1
-	ld a, BANK(SquirtlePicFront)
-	jr c, .GotBank
-	ld a, BANK(VictreebelPicFront)
 .GotBank
 	jp UncompressSpriteData
+
+SECTION "LoadMonFrontSprite", ROM0
+
 ; de: destination location
 LoadMonFrontSprite::
 	push de

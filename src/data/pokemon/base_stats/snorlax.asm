@@ -7,7 +7,20 @@
 	db 25 ; catch rate
 	db 154 ; base exp
 
+IF GEN_2_GRAPHICS
+IF DEF(_RED)
+	INCBIN "gfx/pokemon/gs_pokemon/snorlax/front_gold.pic", 0, 1 ; sprite dimensions
+ELIF DEF(_GREEN)
+	INCBIN "gfx/pokemon/gs_pokemon/snorlax/front_silver.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/crystal_pokemon/snorlax/front.pic", 0, 1 ; sprite dimensions
+ENDC
+ELIF DEF(_BLUE)
 	INCBIN "gfx/pokemon/front/snorlax.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/front_rg/snorlax.pic", 0, 1 ; sprite dimensions
+ENDC
+
 	dw SnorlaxPicFront, SnorlaxPicBack
 
 	db HEADBUTT, AMNESIA, REST, NO_MOVE ; level 1 learnset
@@ -24,4 +37,4 @@
 	     STRENGTH
 	; end
 
-	db 0 ; padding
+	db BANK(SnorlaxPicFront)

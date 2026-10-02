@@ -3,20 +3,20 @@ ROM0
 	"NULL"
 	org $0000
 	"rst0"
-	org $0008
-	"rst8"
+;	org $0008
+;	"rst8"
 	org $0010
 	"rst10"
 	org $0018
 	"rst18"
-	org $0020
-	"rst20"
-	org $0028
-	"rst28"
-	org $0030
-	"rst30"
-	org $0038
-	"rst38"
+;	org $0020
+;	"rst20"
+;	org $0028
+;	"rst28"
+;	org $0030
+;	"rst30"
+;	org $0038
+;	"rst38"
 	org $0040
 	"vblank"
 	org $0048
@@ -29,12 +29,16 @@ ROM0
 	"joypad"
 	; $0061
 	"High Home"
+	"ColorizationHome"
 	org $100
 	"Header"
 	org $150
 	"Home"
+	"LoadMonFrontSprite"
+	"JpPoint"
 ROMX $1
 	"bank1"
+	"Mew Base Stats"
 ROMX $2
 	"Sound Effect Headers 1"
 	"Music Headers 1"
@@ -101,7 +105,7 @@ ROMX $12
 	"Screen Effects"
 	"Maps 8"
 ROMX $13
-	"Pics 6"
+	"Trainer Pics"
 	"Maps 9"
 	"Predefs"
 ROMX $14
@@ -138,6 +142,11 @@ ROMX $1B
 	"Tilesets 3"
 ROMX $1C
 	"bank1C"
+	"BattleTransition_BlackScreen"
+	"InitPartyMenuBlkPacket"
+	"PrepareSuperNintendoVRAMTransfer"
+	"bank1C_extension"
+	"Engine Save"
 ROMX $1D
 	"Maps 19"
 	"Itemfinder 1"
@@ -178,6 +187,7 @@ ROMX $2A
 ROMX $2B
 	"Pokédex Text"
 ROMX $2C
+	"bank2C"
 	"Move Names"
 
 ROMX $40
@@ -219,6 +229,20 @@ ROMX $60
 	"MISC"
 ROMX $61
 	"IMECodeTable"
+ROMX $31
+	"bank31"
+ROMX $32
+	"Pics 7"
+ROMX $33
+	"Pics 8"
+ROMX $34
+	"Pics 9"
+ROMX $35
+	"Pics 10"
+ROMX $36
+	"Pics 11"
+ROMX $37
+	"Pics 12"
 WRAM0
 	"Audio RAM"
 	org $c100

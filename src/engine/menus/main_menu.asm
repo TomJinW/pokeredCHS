@@ -496,6 +496,9 @@ DisplayOptionMenu:
 	hlcoord 16, 0
 	ld de, Vertext
 	call PlaceString
+	hlcoord 16, 1
+	ld de, ColorVertext
+	call PlaceString
 	hlcoord 1, 1
 	ld de, TextSpeedOptionText
 	call PlaceString
@@ -781,6 +784,8 @@ DisplayName:
 
 Vertext:
 	db "ver@"
+ColorVertext:
+	db "c","0","1","0","@" ;
 PMNamesPointerTable:
 	dw ChsText
 	dw EngText

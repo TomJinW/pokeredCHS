@@ -1532,7 +1532,7 @@ wMonHBackSprite:: dw
 wMonHMoves:: ds NUM_MOVES
 wMonHGrowthRate:: db
 wMonHLearnset:: flag_array NUM_TMS + NUM_HMS
-	ds 1
+wMonHPicBank:: db
 wMonHeaderEnd::
 
 ; saved at the start of a battle and then written back at the end of the battle
@@ -2335,7 +2335,7 @@ wIMEPinyin:: ds 7
 ; wIMEMaxLine:: ds 1
 ; wIMEBank:: ds 1
 wIMEAddr:: ds 2
-	;new: 0：拼音 1:符号 
+	;new: 0：拼音 1:符号
 ; orig
 ; 0 = upper case
 ; 1 = lower case
@@ -2368,7 +2368,7 @@ wc0f4:: ds 1
 ; wc0f5:: ds 11
 wBillPCTilemapMark:: ds 1
 wBillPCEnteredViewStats:: ds 1
-ds 24	
+ds 24
 
 wIfPartyMenuOpenedDuringBattle:: ds 1
 wTempSpace:: ds 1
@@ -2378,6 +2378,15 @@ wCanLearnMark:: ds 1
 wCannotLearnMark:: ds 1
 wDummy:: ds 1
 wENGNameMark::ds 1
+
+IF GEN_2_GRAPHICS
+wEXPBarPixelLength::  ds 1
+wEXPBarBaseEXP::      ds 3
+wEXPBarCurEXP::       ds 3
+wEXPBarNeededEXP::    ds 3
+wEXPBarKeepFullFlag:: ds 1
+ENDC
+
 
 SECTION "Stack", WRAM0
 

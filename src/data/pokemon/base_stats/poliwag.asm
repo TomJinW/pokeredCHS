@@ -7,7 +7,20 @@
 	db 255 ; catch rate
 	db 77 ; base exp
 
+IF GEN_2_GRAPHICS
+IF DEF(_RED)
+	INCBIN "gfx/pokemon/gs_pokemon/poliwag/front_gold.pic", 0, 1 ; sprite dimensions
+ELIF DEF(_GREEN)
+	INCBIN "gfx/pokemon/gs_pokemon/poliwag/front_silver.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/crystal_pokemon/poliwag/front.pic", 0, 1 ; sprite dimensions
+ENDC
+ELIF DEF(_BLUE)
 	INCBIN "gfx/pokemon/front/poliwag.pic", 0, 1 ; sprite dimensions
+ELSE
+	INCBIN "gfx/pokemon/front_rg/poliwag.pic", 0, 1 ; sprite dimensions
+ENDC
+
 	dw PoliwagPicFront, PoliwagPicBack
 
 	db BUBBLE, NO_MOVE, NO_MOVE, NO_MOVE ; level 1 learnset
@@ -20,4 +33,4 @@
 	     PSYWAVE,      SUBSTITUTE,   SURF
 	; end
 
-	db 0 ; padding
+	db BANK(PoliwagPicFront)

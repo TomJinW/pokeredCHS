@@ -108,7 +108,7 @@ ReloadPKMNNameWithEnemyHUD: ;
 	ld c, 11 ;
 	call ClearScreenArea ;
 	; ld de, wEnemyMonNick
-	; hlcoord 0, 1 ; CHS_Fix 02 
+	; hlcoord 0, 1 ; CHS_Fix 02
 	; call PlaceString
 	; push af
 	; push bc
@@ -127,31 +127,31 @@ ReloadPKMNName: ;CHS_Fix Reloading pokemon name after using a ball
 	ld a, [wBattleType]
 	cp BATTLE_TYPE_SAFARI
 	jr z, .skipReloadingPlayerPKMNName
-	coord hl, 9, 7 
-	ld b, 2 
+	coord hl, 9, 7
+	ld b, 2
 	ld c, 8
 	call ClearScreenArea
 	ld de, wBattleMonNick
-	hlcoord 9, 8 ; CHS_Fix 02 
+	hlcoord 9, 8 ; CHS_Fix 02
 	call PlaceString
 	hlcoord $11, 8 ;
-	ld de, wLoadedMonStatus 
+	ld de, wLoadedMonStatus
 	call PrintStatusConditionNotFainted
 .skipReloadingPlayerPKMNName
-	ret 
+	ret
 
 ; ReloadPlayerPKMNLevel:
 ; 	ld a,[wIfDexSeen]
 ; 	cp 0
 ; 	jr z, .doNotPrintLevel
 ; 	ld a, [wBattleType]
-; 	cp BATTLE_TYPE_SAFARI 
+; 	cp BATTLE_TYPE_SAFARI
 ; 	jr z, .doNotPrintLevel
 ; 	hlcoord $11, 8 ;
-; 	ld de, wLoadedMonStatus 
+; 	ld de, wLoadedMonStatus
 ; 	call PrintStatusConditionNotFainted
 ; .doNotPrintLevel:
-; 	ret 
+; 	ret
 
 ItemUseBall:
 
@@ -2007,6 +2007,7 @@ ItemUseItemfinder:
 	and a
 	jp nz, ItemUseNotTime
 	call ItemUseReloadOverworldData
+	call DelayFrame
 	farcall HiddenItemNear ; check for hidden items
 	ld hl, ItemfinderFoundNothingText
 	jr nc, .printText ; if no hidden items
