@@ -262,3 +262,11 @@ done
 退出队伍菜单改由 `RestoreScreenAfterPartyMenu` 一次关屏恢复地图图块及精灵，然后继续原有字体、对话框、bank 1 同步和配色恢复流程。其他路径仍使用原有恢复入口。该调整已由用户在 AP 上实测确认解决退出队伍菜单时的瞬间黑屏；同一修复已同步到 `CHS_Mod` 和 `CHS_MOD_RGB` 分支。
 
 可用 `python tests/color_party_return_smoke.py ROM.gbc SAVE.sav OUTPUT_DIR` 检查退出队伍菜单时是否只有一次 LCD 关闭区间。输入存档需要已有宝可梦和图鉴；测试只读取存档并在内存副本上运行。
+
+## 彩色版 VC 逐字等待优化
+
+`CHS_MOD_RGB_COL` 的 `make red_vc green_vc blue_vc`（以及 `_prepare.command`）在生成每份 VC `.patch` 后，自动运行 `src/tools/vc_text_wait.py`。它按同次构建的普通 ROM、SYM、MAP 定位文字等待循环，在 ROM0 空闲区加入小函数，仅在帧计数非零时调用 `DelayFrame`；三个版本分别计算地址。普通和 Debug ROM 字节不因该功能改变，GBC 双速保持开启。
+
+生成器校验指令、空闲区及现有 Mode 1 补丁重叠，并以原子替换方式更新 `.patch`；校验失败会让构建失败。重复运行不会追加重复区块。这里只优化逐字显示，不改菜单或音效等待。分发时必须将普通彩色 ROM 与同次构建的 `.patch` 配套使用。
+
+VC 模拟器色板修复 `code.ips` 和 `SoundMultiSample = 2` 的 `config.ini` 由旁边的 pokerelease 发布流程添加，不写入游戏 ROM。

@@ -127,8 +127,10 @@ $(pokered_vc_obj):     RGBASMFLAGS += -D _RED -D _RED_VC $(CHAR_FLAGS)
 $(pokeblue_vc_obj):    RGBASMFLAGS += -D _BLUE -D _BLUE_VC $(CHAR_FLAGS)
 $(pokegreen_vc_obj):    RGBASMFLAGS += -D _GREEN -D _GREEN_VC $(CHAR_FLAGS)
 
-%.patch: vc/%.constants.sym %_vc.gbc %.gbc vc/%.patch.template
-	tools/make_patch $*_vc.sym $^ $@
+.DELETE_ON_ERROR:
+%.patch: vc/%.constants.sym %_vc.gbc %.gbc vc/%.patch.template tools/vc_text_wait.py
+	tools/make_patch $*_vc.sym vc/$*.constants.sym $*_vc.gbc $*.gbc vc/$*.patch.template $@
+	python3 tools/vc_text_wait.py . $*
 
 rgbdscheck.o: rgbdscheck.asm
 	$(RGBASM) -o $@ $<
