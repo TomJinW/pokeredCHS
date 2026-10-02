@@ -25,9 +25,7 @@ StartMenu_Pokemon::
 	jr nc, .chosePokemon
 .exitMenu
 	call GBPalWhiteOutWithDelay3
-	; call ReloadMapData ; CHS_Fix 28 eloadMapData
-	call ReloadTilesetTilePatterns
-	call RestoreScreenTilesAndReloadTilePatterns
+	call RestoreScreenAfterPartyMenu
 	call LoadGBPal
 	jp RedisplayStartMenu
 .chosePokemon

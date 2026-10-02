@@ -1,8 +1,16 @@
+RestoreScreenAfterPartyMenu::
+	call ClearSprites
+	ld a, $1
+	ld [wUpdateSpritesEnabled], a
+	call ReloadMapTilesAndSprites
+	jr RestoreScreenTilesAndReloadTilePatterns.afterReload
+
 RestoreScreenTilesAndReloadTilePatterns::
 	call ClearSprites
 	ld a, $1
 	ld [wUpdateSpritesEnabled], a
 	call ReloadMapSpriteTilePatterns
+.afterReload
 	call LoadScreenTilesFromBuffer2
 	call LoadTextBoxTilePatterns
 	call RunDefaultPaletteCommand
