@@ -123,10 +123,10 @@ TryingToLearn:
 	; hlcoord 4, 7 ; CHS_Fix 21
 	; ld b, 4 ;
 	; ld c, 14 ;
-	hlcoord 9, 3 ;
+	hlcoord 9, 2 ;hlcoord 9, 3 ;
 	lb bc, 8, 9 ;
 	call TextBoxBorder
-	hlcoord 11, 5 ;hlcoord 6, 8 ; CHS_Fix 21
+	hlcoord 11, 4 ; hlcoord 11, 5 ;hlcoord 6, 8 ; CHS_Fix 21
 	ld de, wMovesString
 	ldh a, [hUILayoutFlags]
 	set 4, a ; set 2, a ; CHS_Fix 21
@@ -138,7 +138,7 @@ TryingToLearn:
 	ld hl, wTopMenuItemY
 	; ld a, 8
 	; ld [hli], a ; wTopMenuItemY
-	ld a, 5
+	ld a, 4 ;ld a, 5
 	ld [hli], a ; wTopMenuItemX
 	ld a, 10
 	ld [hli], a ; wTopMenuItemX
