@@ -563,10 +563,10 @@ DisplayOptionMenu:
 	xor 1
 	ld [wENGNameMark],a
 	call DisplayName
-	pop af
-	pop bc
-	pop de
 	pop hl
+	pop de
+	pop bc
+	pop af
 .dontchange
 	jr .loop
 	
