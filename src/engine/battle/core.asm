@@ -1927,7 +1927,10 @@ DrawPlayerHUDAndHPBar:
 	ld a, $1
 	ldh [hAutoBGTransferEnabled], a
 IF GEN_2_GRAPHICS
+	; DrawHP returns the HP bar pixel length in e; EXP drawing clobbers de.
+	push de
 	call PrintEXPBarAt1711
+	pop de
 ENDC
 	ld hl, wPlayerHPBarColor
 	call GetBattleHealthBarColor
