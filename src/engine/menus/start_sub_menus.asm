@@ -277,7 +277,8 @@ ENDC
 	text_far _NotHealthyEnoughText
 	text_end
 .goBackToMap
-	call ReloadMapData
+	; Keep LCD off until both map data and sprite tiles have been restored.
+	call ReloadMapDataLCDOff
 	call RestoreScreenTilesAndReloadTilePatterns
 	jp CloseTextDisplay
 .newBadgeRequired

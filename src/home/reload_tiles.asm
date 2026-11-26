@@ -1,5 +1,14 @@
 ; reloads text box tile patterns, current map view, and tileset tile patterns
 ReloadMapData::
+	call ReloadMapDataLCDOff
+	push af ; Preserve the original return registers.
+	call EnableLCD
+	pop af
+	ret
+
+; Returns with LCD off and the caller's ROM bank restored.
+; The field-move return then reloads sprites before enabling the LCD.
+ReloadMapDataLCDOff::
 	ldh a, [hLoadedROMBank]
 	push af
 	ld a, [wCurMap]
@@ -8,7 +17,6 @@ ReloadMapData::
 	call LoadTextBoxTilePatterns
 	call LoadCurrentMapView
 	call LoadTilesetTilePatternData
-	call EnableLCD
 	pop af
 	ldh [hLoadedROMBank], a
 	ld [MBC1RomBank], a
