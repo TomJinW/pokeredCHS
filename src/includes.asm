@@ -1,4 +1,5 @@
 INCLUDE "charmap.asm"
+INCLUDE "constants/version.asm"
 INCLUDE "macros/color.asm"
 INCLUDE "color/wram.asm"
 INCLUDE "constants/color_compat.asm"

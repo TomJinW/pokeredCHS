@@ -270,3 +270,7 @@ done
 生成器校验指令、空闲区及现有 Mode 1 补丁重叠，并以原子替换方式更新 `.patch`；校验失败会让构建失败。重复运行不会追加重复区块。这里只优化逐字显示，不改菜单或音效等待。分发时必须将普通彩色 ROM 与同次构建的 `.patch` 配套使用。
 
 VC 模拟器色板修复 `code.ips` 和 `SoundMultiSample = 2` 的 `config.ini` 由旁边的 pokerelease 发布流程添加，不写入游戏 ROM。
+
+## 设置菜单版本号
+
+在 `src/constants/version.asm` 修改 `CHS_VERSION`。版本号保留在设置菜单原有的 `Vertext` 位置，彩色版独立的 `c010` 标识保持不变，不从 `src/xlsx/data.xlsx` 读取。普通版、Debug 版与 VC 版共用这个设置。

@@ -781,7 +781,7 @@ DisplayName:
 	ret 
 
 Vertext:
-	db "ver@"
+	db CHS_VERSION, "@"
 ColorVertext:
 	db "c","0","1","0","@" ;
 PMNamesPointerTable:
