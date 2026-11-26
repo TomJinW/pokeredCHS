@@ -1,4 +1,5 @@
 INCLUDE "charmap.asm"
+INCLUDE "constants/version.asm"
 
 INCLUDE "macros/asserts.asm"
 INCLUDE "macros/const.asm"

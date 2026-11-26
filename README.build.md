@@ -158,3 +158,7 @@ pokeredCHS/buildRGB (精灵宝可梦红·绿·蓝)
 	
 	
 	
+
+## 设置菜单版本号
+
+在 `src/constants/version.asm` 修改 `CHS_VERSION`。版本号保留在设置菜单原有的 `Vertext` 位置，彩色版独立的 `c010` 标识保持不变，不从 `src/xlsx/data.xlsx` 读取。普通版、Debug 版与 VC 版共用这个设置。
