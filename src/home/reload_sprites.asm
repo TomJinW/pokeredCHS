@@ -8,7 +8,10 @@ ReloadMapTilesAndSprites::
 	jr ReloadMapSpriteTilePatternsLCDOff
 
 ReloadMapSpriteTilePatterns::
-	call DisableLCD
+	; Field-move return may already have stopped the LCD for map restoration.
+	ldh a, [rLCDC]
+	bit 7, a
+	call nz, DisableLCD
 ReloadMapSpriteTilePatternsLCDOff:
 	ld hl, wFontLoaded
 	ld a, [hl]
