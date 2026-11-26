@@ -778,7 +778,7 @@ DisplayName:
 	ret 
 
 Vertext:
-	db "ver@"
+	db CHS_VERSION, "@"
 PMNamesPointerTable:
 	dw ChsText
 	dw EngText
