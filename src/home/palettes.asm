@@ -64,3 +64,17 @@ GetHealthBarColor::
 .gotColor
 	ld [hl], d
 	ret
+
+GetShortHealthBarColor::
+; Same as GetHealthBarColor, for the 32-pixel bar in the party menu.
+	ld a, e
+	cp 16 ; 24 of 48 pixels
+	ld d, 0 ; green
+	jr nc, .gotColor
+	cp 7
+	inc d ; yellow
+	jr nc, .gotColor
+	inc d ; red
+.gotColor
+	ld [hl], d
+	ret

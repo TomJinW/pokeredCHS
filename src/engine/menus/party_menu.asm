@@ -414,18 +414,3 @@ SetPartyMenuHPBarColor:
 	ld hl, wWhichPartyMenuHPBar
 	inc [hl]
 	ret
-
-GetShortHealthBarColor::
-	; Return at hl the palette of
-	; an HP bar e pixels long.
-	ld a, e
-	cp 18
-	ld d, 0 ; green
-	jr nc, .gotColor
-	cp 7
-	inc d ; yellow
-	jr nc, .gotColor
-	inc d ; red
-.gotColor
-	ld [hl], d
-	ret

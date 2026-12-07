@@ -385,7 +385,7 @@ UpdateShortHPBar_AnimateHPBar:
 	push af
 	push de
 	ld d, $4
-	call DrawHPBar
+	call DrawShortHPBarWithColor ; HAX: update color as well
 	ld c, 2
 	call DelayFrames
 	pop de

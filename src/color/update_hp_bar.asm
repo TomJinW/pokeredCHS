@@ -80,3 +80,53 @@ DrawHPBarWithColor:
 	pop de
 	pop bc
 	ret
+
+; Called from "UpdateShortHPBar_AnimateHPBar" for the short bars in the party menu.
+;
+; d: length of bar (tiles)
+; e: # pixels to fill
+; hl: where to draw
+DrawShortHPBarWithColor:
+	call DrawHPBar
+	push bc
+	push de
+	push hl
+
+	; Get the party slot from the bar's position (2 rows per pokemon). Softboiled
+	; also animates its user, which is not the selected menu item.
+	ld bc, -wTileMap
+	add hl, bc
+	ld bc, -(SCREEN_WIDTH * 2)
+	ld a, -1
+.findSlot
+	inc a
+	add hl, bc
+	jr c, .findSlot
+
+	ld c, a
+	ld b, 0
+	ld hl, wPartyMenuHPBarColors
+	add hl, bc
+	call GetShortHealthBarColor ; d = color
+
+	ld a, c
+	ld hl, W2_TilesetPaletteMap
+	ld bc, SCREEN_WIDTH * 2
+	call AddNTimes
+	inc d ; palettes 1-3 are green, yellow, red
+
+	ld a, 2
+	ldh [rSVBK], a
+	ld a, d
+	call FillMemory
+	ld a, 3
+	ld [W2_StaticPaletteMapChanged], a
+	ld a, 1
+	ld [W2_ForceBGPUpdate], a
+	xor a
+	ldh [rSVBK], a
+
+	pop hl
+	pop de
+	pop bc
+	ret
