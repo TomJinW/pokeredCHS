@@ -15,8 +15,8 @@ PredefShakeScreenVertically:
 ; Moves the window down and then back in a sequence of progressively smaller
 ; numbers of pixels, starting at b.
 	call GetPredefRegisters
-	ld a, 1
-	ld [wDisableVBlankWYUpdate], a
+	ldh a, [hWY]
+	push af
 	xor a
 .loop
 	ldh [hMutateWY], a
@@ -25,15 +25,15 @@ PredefShakeScreenVertically:
 	dec b
 	ld a, b
 	jr nz, .loop
-	xor a
-	ld [wDisableVBlankWYUpdate], a
+	pop af
+	ldh [hWY], a
 	ret
 
 .MutateWY
 	ldh a, [hMutateWY]
 	xor b
 	ldh [hMutateWY], a
-	ldh [rWY], a
+	ldh [hWY], a ; HAX: let VBlank update rWY; a mid-frame write blanks the window in double speed
 	ld c, 3
 	jp DelayFrames
 
