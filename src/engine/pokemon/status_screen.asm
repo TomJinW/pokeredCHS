@@ -94,6 +94,13 @@ DrawHP2:
 	ld c, a
 	jp DrawHP.drawHPBarAndPrintFraction
 
+; The Gen 1 style box ends on row 7, so the status line has to sit one row higher there.
+IF GEN_2_GRAPHICS
+DEF STATUS_CONDITION_Y EQU 7
+ELSE
+DEF STATUS_CONDITION_Y EQU 6
+ENDC
+
 ; Predef 0x37
 StatusScreen:
 	call LoadMonData
@@ -165,15 +172,15 @@ ENDC
 	call GetHealthBarColor
 	ld b, SET_PAL_STATUS_SCREEN
 	call StatusScreenHook ; HAX: Draws EXP bar if GEN_2_GRAPHICS is set
-	hlcoord 16, 7
+	hlcoord 16, STATUS_CONDITION_Y
 	ld de, wLoadedMonStatus
 	call PrintStatusCondition_StatusScreen ;call PrintStatusCondition
 	jr nz, .StatusWritten
-	hlcoord 16, 7
+	hlcoord 16, STATUS_CONDITION_Y
 	ld de, OKText
 	call PlaceString ; "OK"
 .StatusWritten
-	hlcoord 12, 7 ;hlcoord 9, 6
+	hlcoord 12, STATUS_CONDITION_Y ;hlcoord 9, 6
 	ld de, StatusText
 	call PlaceString ; "STATUS/"
 	hlcoord 16, 2 ;hlcoord 14, 2
