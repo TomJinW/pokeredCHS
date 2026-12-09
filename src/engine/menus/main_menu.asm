@@ -783,7 +783,7 @@ DisplayName:
 Vertext:
 	db CHS_VERSION, "@"
 ColorVertext:
-	db "c","0","1","0","@" ;
+	db "c","0","1","1","@" ;
 PMNamesPointerTable:
 	dw ChsText
 	dw EngText

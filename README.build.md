@@ -273,4 +273,4 @@ VC 模拟器色板修复 `code.ips` 和 `SoundMultiSample = 2` 的 `config.ini` 
 
 ## 设置菜单版本号
 
-在 `src/constants/version.asm` 修改 `CHS_VERSION`。版本号保留在设置菜单原有的 `Vertext` 位置，彩色版独立的 `c010` 标识保持不变，不从 `src/xlsx/data.xlsx` 读取。普通版、Debug 版与 VC 版共用这个设置。
+在 `src/constants/version.asm` 修改 `CHS_VERSION`。版本号保留在设置菜单原有的 `Vertext` 位置，彩色版另有独立的 `c011` 标识（`src/engine/menus/main_menu.asm` 的 `ColorVertext`），不从 `src/xlsx/data.xlsx` 读取。普通版、Debug 版与 VC 版共用这个设置。
