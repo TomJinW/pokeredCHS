@@ -219,6 +219,8 @@ ROMX $60
 	"MISC"
 ROMX $61
 	"IMECodeTable"
+ROMX $62
+	"US Save"
 WRAM0
 	"Audio RAM"
 	org $c100

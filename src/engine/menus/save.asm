@@ -226,6 +226,7 @@ SaveSAVtoSRAM0:
 	ld de, sMainData
 	ld bc, wMainDataEnd - wMainDataStart
 	call CopyData
+	farcall WriteUSMapPointers ; CHS
 	ld hl, wSpriteDataStart
 	ld de, sSpriteData
 	ld bc, wSpriteDataEnd - wSpriteDataStart
