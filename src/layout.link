@@ -229,6 +229,8 @@ ROMX $60
 	"MISC"
 ROMX $61
 	"IMECodeTable"
+ROMX $62
+	"US Save"
 ROMX $31
 	"bank31"
 ROMX $32
