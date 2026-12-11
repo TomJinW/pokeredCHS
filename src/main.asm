@@ -524,3 +524,7 @@ SECTION "MISC", ROMX
 INCLUDE "engine/menus/naming_screen_util.asm"
 SECTION "IMECodeTable", ROMX
 INCLUDE "dfs/IMECodeTable.asm"
+
+SECTION "US Save", ROMX
+INCLUDE "engine/menus/refresh_saved_map.asm"
+INCLUDE "engine/menus/us_save.asm"
