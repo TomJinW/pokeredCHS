@@ -2407,7 +2407,7 @@ ForceBikeOrSurf::
 	jp PlayDefaultMusic ; update map/player state?
 
 CheckForUserInterruption::
-; Return carry if Up+Select+B, Start or A are pressed in c frames.
+; Return carry if Up+Select+B, Left+Select+B, Start or A are pressed in c frames.
 ; Used only in the intro and title screen.
 	call DelayFrame
 
@@ -2417,6 +2417,8 @@ CheckForUserInterruption::
 
 	ldh a, [hJoyHeld]
 	cp D_UP + SELECT + B_BUTTON
+	jr z, .input
+	cp D_LEFT + SELECT + B_BUTTON ; CHS: the language menu for saves
 	jr z, .input
 
 	ldh a, [hJoy5]

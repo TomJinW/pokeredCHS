@@ -32,7 +32,9 @@ sMenuBuffer::
 
 SECTION "Save Data", SRAM
 sENGNameMark::ds 1
-	ds $597
+	ds 1 ; sColorPalette in Yellow
+sUSSaveLanguage:: ds 2 ; CHS: US_SAVE_* and its complement (see engine/menus/us_save.asm)
+	ds $594
 
 sGameData::
 sPlayerName::  ds NAME_LENGTH
