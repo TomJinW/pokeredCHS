@@ -291,8 +291,8 @@ ENDC
 	call LoadGBPal
 	ldh a, [hJoyHeld]
 	ld b, a
-	and D_UP | SELECT | B_BUTTON
-	cp D_UP | SELECT | B_BUTTON
+	and SELECT | B_BUTTON ; CHS: TitleScreenSaveMenus checks Up and Down
+	cp SELECT | B_BUTTON
 	jp z, .doClearSaveDialogue
 IF DEF(_DEBUG)
 	ld a, b
@@ -302,7 +302,7 @@ ENDC
 	jp MainMenu
 
 .doClearSaveDialogue
-	farjp DoClearSaveDialogue
+	farjp TitleScreenSaveMenus
 
 TitleScreenPickNewMon:
 	ld a, HIGH(vBGMap0)
