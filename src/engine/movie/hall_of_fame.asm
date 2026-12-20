@@ -164,6 +164,18 @@ HoFDisplayMonInfo:
 	hlcoord 1, 6; hlcoord 2, 6 CHS_Fix 17
 	ld de, HoFMonInfoText
 	call PlaceString
+	ld a, [wHoFMonSpecies]
+	ld [wd0b5], a
+	call GetMonHeader
+	ld a, [wMonHType1]
+	ld b, a
+	ld a, [wMonHType2]
+	cp b
+	jr z, .one_type ; CHS: print TYPE2/ only for two types; printing hanzi takes
+	hlcoord 1, 10   ; frames, so the text EraseType2Text erases would flash on screen
+	ld de, HoFType2Text
+	call PlaceString
+.one_type
 	hlcoord 1, 4
 	ld de, wcd6d
 	call PlaceString
@@ -181,7 +193,10 @@ HoFDisplayMonInfo:
 HoFMonInfoText:
 	db   "LEVEL/"
 	next "TYPE1/"
-	next "TYPE2/@"
+	db "@"
+
+HoFType2Text:
+	db "TYPE2/@"
 
 HoFLoadPlayerPics:
 	ld de, RedPicFront
