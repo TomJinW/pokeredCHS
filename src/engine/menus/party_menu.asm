@@ -2,7 +2,7 @@ SaveLearnToTiles: ;
 	ld bc, -SCREEN_WIDTH ;
 	add hl, bc ;
 	lb bc, 2,6 ;
-	ld a, $60 ;
+	ld a, $62 ; after the last name's tiles (up to $61)
 	call DFSStaticize ;
 	ret ;
 
@@ -70,7 +70,6 @@ RedrawPartyMenu_::
 	ld c, a
 	ldh [hPartyMonIndex], a
 	ld [wWhichPartyMenuHPBar], a
-	ld b, a ; DFSStaticize First Char
 .loop
 	ld a, [wPartyIndex]
 	add 1
@@ -178,8 +177,18 @@ RedrawPartyMenu_::
 	ld bc, 7
 	add hl, bc
 	call PrintLevel
-	ld hl, sp+5
-	ld a, [hl] ; DFSStaticize Char
+; Each name has its own 16 tiles, so that a name that stays put keeps its
+; tiles when the menu is redrawn after a switch: $00, $11, $22, $32, $42, $52
+; (DFSStaticize skips $03 and $14, the moving tiles: 17 for the first two).
+	ld a, [wPartyIndex] ; 1 for the first
+	dec a
+	ld b, a
+	cp 2
+	jr c, .gotSkippedTiles
+	ld b, 2
+.gotSkippedTiles
+	swap a
+	add b
 	pop hl
 	push hl
 	ld bc, -SCREEN_WIDTH - 1
@@ -193,7 +202,6 @@ RedrawPartyMenu_::
 	add hl, bc
 	pop bc
 	inc c
-	ld b, a
 	jp .loop
 .FullSpaceText
 	db "　@"
