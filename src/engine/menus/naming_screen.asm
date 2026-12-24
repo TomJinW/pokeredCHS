@@ -474,9 +474,9 @@ HandleLine5:
 LoadEDTile:
 	ld de, ED_Tile
 	ld hl, vFont tile $70
-	ld bc, (ED_TileEnd - ED_Tile) / $8
-	; to fix the graphical bug on poor emulators
-	;lb bc, BANK(ED_Tile), (ED_TileEnd - ED_Tile) / $8
+	; CHS: BANK(ED_Tile) (was bank 0, which only works where writing $0 to the
+	; ROM bank register selects bank 1: MBC1 and MBC3, not an MBC5 cartridge)
+	lb bc, BANK(ED_Tile), (ED_TileEnd - ED_Tile) / $8
 	jp CopyVideoDataDouble
 
 ED_Tile:
