@@ -2593,8 +2593,23 @@ ReloadMonPic:
 	ld [wcf91], a
 	ld [wd0b5], a
 	call GetMonHeader
+; CHS: an unidentified ghost stays a ghost (this is called after the party
+; menu, a switch and an item too, not only after the stats screen)
+	call IsGhostBattle
+	jr nz, .notGhost
+	ld hl, wMonHSpriteDim
+	ld a, $66
+	ld [hli], a
+	ld a, LOW(GhostPic)
+	ld [hli], a
+	ld [hl], HIGH(GhostPic)
+	ld a, MON_GHOST
+	ld [wcf91], a
+.notGhost
 	ld de, vFrontPic
 	call LoadMonFrontSprite
+	ld a, [wEnemyMonSpecies]
+	ld [wcf91], a
 	jr .enemyMonPicReloaded
 .doEnemyMonAnimation
 	ld b, BANK(AnimationSubstitute) ; BANK(AnimationMinimizeMon)
