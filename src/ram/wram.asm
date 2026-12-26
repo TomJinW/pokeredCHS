@@ -2371,6 +2371,7 @@ wBillPCEnteredViewStats:: ds 1
 ; are gone: this block sits right below the stack
 
 wIfPartyMenuOpenedDuringBattle:: ds 1
+wStatsSeenInBattle:: ds 1 ; CHS: the stats screen was opened in this battle (ReloadMonPic)
 wTempSpace:: ds 1
 wIfDexSeen:: ds 1
 wPartyIndex:: ds 1
