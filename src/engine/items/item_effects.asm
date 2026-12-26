@@ -211,10 +211,10 @@ ItemUseBall:
 	; call ReloadPlayerPKMNLevel
 	ld a, 0 ;
 	ld [wIfDexSeen], a ;
-	pop af
-	pop bc
+	pop hl ; CHS: in the reverse order of the pushes
 	pop de
-	pop hl
+	pop bc
+	pop af
 .skipReloadingName
 	ld hl, ItemUseText00
 	call PrintText

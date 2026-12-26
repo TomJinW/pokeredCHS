@@ -239,6 +239,9 @@ RemoveCharacter:
 	cp 0
 	jr z, .Pinyin
 .deleteActualName
+	ld a, [wStringBuffer] ; CHS: an empty name has nothing to delete (it wrote "@" before the buffer)
+	cp CHARVAL("@")
+	ret z
 	call DetectLastByte
 	ld hl, wStringBuffer
 	jr z, .deleteSingleChar
