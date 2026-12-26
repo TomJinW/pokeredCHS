@@ -135,7 +135,7 @@ ReloadPKMNName: ;CHS_Fix Reloading pokemon name after using a ball
 	hlcoord 9, 8 ; CHS_Fix 02 
 	call PlaceString
 	hlcoord $11, 8 ;
-	ld de, wLoadedMonStatus 
+	ld de, wBattleMonStatus ; CHS: the mon in battle, whatever wLoadedMon holds
 	call PrintStatusConditionNotFainted
 .skipReloadingPlayerPKMNName
 	ret 
