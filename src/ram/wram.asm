@@ -2344,7 +2344,6 @@ wIMETmpVar:: ds 2
 wIMETmpVarEnding:: ds 1
 wIMECurrentPage:: ds 1
 wIMEMaxPage:: ds 1
-wIMEOddEven:: ds 1
 wIMEBuffer:: ds 2
 wIMEBuffer2:: ds 2
 wIMEBuffer3:: ds 2
@@ -2368,14 +2367,14 @@ wc0f4:: ds 1
 ; wc0f5:: ds 11
 wBillPCTilemapMark:: ds 1
 wBillPCEnteredViewStats:: ds 1
-ds 24	
+; CHS: the 24 spare bytes here and the unreferenced wIMEOddEven and wCannotLearnMark
+; are gone: this block sits right below the stack
 
 wIfPartyMenuOpenedDuringBattle:: ds 1
 wTempSpace:: ds 1
 wIfDexSeen:: ds 1
 wPartyIndex:: ds 1
 wCanLearnMark:: ds 1
-wCannotLearnMark:: ds 1
 wDummy:: ds 1
 wENGNameMark::ds 1
 
