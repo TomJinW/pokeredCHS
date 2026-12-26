@@ -299,8 +299,8 @@ InstantDie:
 	ld [hli],a
 	ld [hl],a
 .skipDying
+	pop hl ; CHS: in the reverse order of the pushes
 	pop af
-	pop hl
 	ret
 ENDC
 
